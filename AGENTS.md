@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Product page architecture
+- Keep the product landing experience in a dedicated browser-safe component with image URLs passed by the index route; this separates page metadata and assets from interactive product controls.
+- Use in-page anchors for this explicitly requested long product landing page; do not add separate content routes for its sections.
+- Until real order details are supplied, do not submit orders or invent product prices; clearly label sample options and the unavailable ordering state.

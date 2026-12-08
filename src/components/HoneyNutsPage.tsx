@@ -1,0 +1,58 @@
+import { useState } from "react";
+import { Award, BadgeCheck, Bone, Check, Droplets, Flower2, Heart, Leaf, Minus, Plus, Shield, Sparkles, Star, Sun, Wheat } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+
+type Props = { productImage: string; ingredients: { name: string; image: string }[] };
+const weights = ["250g", "500g", "1kg"] as const;
+const features = [
+  [Award, "Premium-Grade Ingredients", "Carefully selected nuts and natural ingredients."],
+  [Sparkles, "Rich & Delicious Taste", "A naturally sweet and satisfying combination."],
+  [Shield, "No Unnecessary Fillers", "Focus on quality ingredients and a rich nutty experience."],
+  [BadgeCheck, "Quality You Can Enjoy", "A delicious snack for everyday enjoyment."],
+] as const;
+const benefits = [
+  [Heart, "Heart Health", "Nuts contain beneficial unsaturated fats, including omega-3 fats in certain varieties."],
+  [Bone, "Bone Support", "Nuts provide minerals such as calcium that contribute to healthy bones."],
+  [Leaf, "Essential Nutrients", "A natural source of vitamins, minerals and other nutrients."],
+  [Sun, "Daily Nutrition", "A convenient and delicious way to include nuts in your diet."],
+  [Droplets, "Natural Honey", "Adds natural sweetness and complements the rich taste of nuts."],
+] as const;
+const reviews = [
+  ["Sample review", "A lovely mix of honey and crunchy nuts. It feels like a special treat.", "AR"],
+  ["Sample review", "The jar looks beautiful and the taste is rich without being complicated.", "NS"],
+  ["Sample review", "A delicious way to enjoy nuts with breakfast or as an afternoon snack.", "TK"],
+] as const;
+const faqs = [
+  ["What are Ghorerbazar Honey Nuts made of?", "Ghorerbazar Honey Nuts combine natural honey with a selected mix of nuts, seeds and dried fruits."],
+  ["Does it contain natural honey?", "Yes. Natural honey is one of the main ingredients and provides the product's sweetness."],
+  ["What ingredients are included?", "The listed ingredients are almonds, walnuts, cashews, peanuts, white sesame, sunflower seeds, pistachios, dates, figs and apricots."],
+  ["How should I store Honey Nuts?", "Please follow the storage instructions printed on your jar label. Confirmed storage guidance will be added here."],
+  ["Is it suitable for everyday consumption?", "It can be enjoyed as part of a balanced diet. Serving needs vary, so check the product label and seek professional advice for specific dietary needs."],
+  ["How can I place an order?", "Online ordering is not open yet. Ordering details will appear here once they are available."],
+] as const;
+
+function Logo() { return <a className="brand" href="#top" aria-label="Ghorerbazar home"><Flower2 /><span><span className="brand-name">Ghorerbazar</span><small className="brand-note">HONEY NUTS</small></span></a>; }
+
+export function HoneyNutsPage({ productImage, ingredients }: Props) {
+  const [weight, setWeight] = useState<(typeof weights)[number]>("500g");
+  const [quantity, setQuantity] = useState(1);
+  const [showNotice, setShowNotice] = useState(false);
+  return <main id="top">
+    <p className="announcement">NATURAL HONEY · PREMIUM NUTS · CAREFULLY SELECTED</p>
+    <header className="site-header"><div className="wrap header-inner"><Logo /><nav className="desktop-nav" aria-label="Main navigation"><a href="#story">Our story</a><a href="#ingredients">Ingredients</a><a href="#benefits">Benefits</a><a href="#faq">FAQ</a></nav><Button variant="honey" asChild><a href="#order">Order Now</a></Button></div></header>
+    <nav className="mobile-nav" aria-label="Mobile navigation"><a href="#story">Story</a><a href="#ingredients">Ingredients</a><a href="#benefits">Benefits</a><a href="#faq">FAQ</a></nav>
+    <section className="hero"><img className="hero-photo" src={productImage} alt="Ghorerbazar Honey Nuts jar with honey and nuts" fetchPriority="high" /><div className="wrap"><div className="hero-content"><p className="eyebrow"><Flower2 /> Natural honey & premium nuts</p><h1>Nature’s Goodness, <em>Deliciously Combined!</em></h1><p className="hero-copy">Experience the rich taste of pure natural honey blended with carefully selected premium nuts. A delicious snack that brings together taste, quality, and natural goodness.</p><div className="hero-actions"><Button variant="honey" size="lg" asChild><a href="#order">Order Now</a></Button><Button variant="natural" size="lg" asChild><a href="#benefits">Explore Benefits</a></Button></div><div className="hero-badges"><span><Check /> Premium Quality Nuts</span><span><Check /> Natural Honey</span><span><Check /> Delicious & Nutritious</span></div></div></div><p className="hero-footnote">Product image for illustration</p></section>
+    <section className="trust-strip"><div className="wrap trust-inner">{[[Leaf,"Natural Honey","Naturally sweet"],[Award,"Premium Nuts","Carefully selected"],[Shield,"No Unneeded Fillers","Quality focused"],[Heart,"Everyday Goodness","Delicious snacking"]].map(([Icon,t,s])=>{const I=Icon as typeof Leaf;return <div className="trust-item" key={String(t)}><I /><div><strong>{String(t)}</strong><span>{String(s)}</span></div></div>})}</div></section>
+    <section className="section" id="story"><div className="wrap story"><img className="story-image" src={productImage} alt="Honey Nuts jar with fresh nuts" loading="lazy" /><div><p className="eyebrow">Our story</p><h2>More Than Just a Snack</h2><p>The relationship between nuts and honey has a long history. Nuts have been valued for generations because of their nutritional value, delicious taste, and natural goodness.</p><p>Ghorerbazar brings these two natural ingredients together to create an enjoyable snacking experience.</p><p>Our Honey Nuts combine natural honey with a carefully selected mix of premium-grade nuts and ingredients. Every bite offers a rich, satisfying taste.</p><p className="story-signature">From nature, with care.</p></div></div></section>
+    <section className="section feature-section"><div className="wrap"><div className="section-heading"><p className="eyebrow">The Ghorerbazar difference</p><h2>What Makes Our Honey Nuts Special?</h2><p>A rich nut-based honey snack with no unnecessary fillers.</p></div><div className="features">{features.map(([I,t,d])=><article className="feature" key={t}><I /><h3>{t}</h3><p>{d}</p></article>)}</div></div></section>
+    <section className="section" id="ingredients"><div className="wrap"><div className="section-heading"><p className="eyebrow">Ingredients</p><h2>Packed with Nature’s Finest Ingredients</h2></div><div className="ingredient-grid">{ingredients.map(i=><div className="ingredient" key={i.name}><img src={i.image} alt={i.name} loading="lazy" /><h3>{i.name}</h3></div>)}</div></div></section>
+    <section className="section feature-section" id="benefits"><div className="wrap benefits-layout"><div><p className="eyebrow">Benefits</p><h2>Goodness in Every Spoonful</h2><p>Nuts and honey bring together natural flavor and nutrients in a convenient snack.</p><p className="disclaimer">Nutritional benefits vary depending on ingredients and serving size. This product is not intended to diagnose, treat, cure, or prevent any disease.</p></div><div>{benefits.map(([I,t,d])=><div className="benefit" key={t}><I /><div><h3>{t}</h3><p>{d}</p></div></div>)}</div></div></section>
+    <section className="section order-section" id="order"><div className="wrap product-layout"><img className="product-image" src={productImage} alt="Ghorerbazar Honey Nuts product jar" loading="lazy" /><div className="product-info"><p className="eyebrow">Shop Honey Nuts</p><h2>Ghorerbazar Honey Nuts</h2><p>A delicious blend of natural honey with nuts, seeds and dried fruits.</p><div className="product-tags">{["Natural honey","Premium nuts","Dried fruits"].map(t=><span key={t}><Wheat /> {t}</span>)}</div><div className="price-line"><strong>Price coming soon</strong><span>Final prices and available sizes are being confirmed.</span></div><span className="field-label">Sample weight</span><div className="weight-options" role="group" aria-label="Choose weight">{weights.map(w=><Button key={w} variant={weight===w?"honey":"natural"} aria-pressed={weight===w} onClick={()=>setWeight(w)}>{w}</Button>)}</div><span className="field-label">Quantity</span><div className="quantity-line"><div className="quantity-control"><Button variant="ghost" size="icon" aria-label="Decrease quantity" onClick={()=>setQuantity(q=>Math.max(1,q-1))}><Minus /></Button><output aria-live="polite">{quantity}</output><Button variant="ghost" size="icon" aria-label="Increase quantity" onClick={()=>setQuantity(q=>Math.min(10,q+1))}><Plus /></Button></div><Button variant="honey" size="lg" onClick={()=>setShowNotice(true)}>Order Now</Button></div>{showNotice && <p className="order-notice" role="status">Thank you for your interest in {quantity} × {weight} jar. Online ordering is not open yet.</p>}</div></div></section>
+    <section className="section"><div className="wrap"><div className="section-heading"><p className="eyebrow">Why choose us</p><h2>Simple, Honest Goodness</h2></div><div className="choose-list">{["Carefully selected premium nuts","Natural honey-based sweetness","Rich nutty flavor","Quality-focused ingredient selection","Delicious everyday snacking"].map(t=><div key={t}><Check /><p>{t}</p></div>)}</div></div></section>
+    <section className="section feature-section"><div className="wrap"><div className="section-heading"><p className="eyebrow">Customer reviews</p><h2>Sample Reviews</h2><p>These sample reviews will be replaced with genuine customer feedback.</p></div><div className="reviews">{reviews.map(([n,q,a])=><article className="review" key={q}><div className="stars" aria-label="5 out of 5 stars">{Array.from({length:5},(_,i)=><Star key={i}/>)}</div><blockquote>“{q}”</blockquote><div className="review-person"><span className="avatar">{a}</span><div><strong>{n}</strong><small>Placeholder content</small></div></div></article>)}</div></div></section>
+    <section className="section" id="faq"><div className="wrap faq-wrap"><div className="section-heading"><p className="eyebrow">FAQ</p><h2>Frequently Asked Questions</h2></div><Accordion type="single" collapsible>{faqs.map(([q,a],i)=><AccordionItem value={`faq-${i}`} key={q}><AccordionTrigger>{q}</AccordionTrigger><AccordionContent className="text-muted-foreground leading-7">{a}</AccordionContent></AccordionItem>)}</Accordion></div></section>
+    <section className="final-cta"><img src={productImage} alt="" loading="lazy" /><div className="wrap"><p className="eyebrow">Taste nature’s goodness</p><h2>Make Every Bite Naturally Delicious!</h2><p>Discover the irresistible combination of natural honey and premium nuts with Ghorerbazar Honey Nuts.</p><Button variant="honey" size="lg" asChild><a href="#order">Order Your Jar Today</a></Button></div></section>
+    <footer className="footer"><div className="wrap"><div className="footer-grid"><div><Logo /><p>Bringing natural honey and premium nuts together for delicious everyday snacking.</p></div><div><h3>Explore</h3><div className="footer-links"><a href="#story">Our story</a><a href="#ingredients">Ingredients</a><a href="#order">Shop</a></div></div><div><h3>Contact</h3><div className="footer-links"><span>Phone: coming soon</span><span>Email: coming soon</span><span>Facebook · Instagram</span></div></div></div><div className="footer-bottom"><span>© 2026 Ghorerbazar. All rights reserved.</span><span>Product details and reviews are placeholders until confirmed.</span></div></div></footer>
+  </main>;
+}
